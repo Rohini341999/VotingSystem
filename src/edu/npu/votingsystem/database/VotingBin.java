@@ -18,10 +18,15 @@ public class VotingBin {
 	}
 
 	private static String JDBC_DRIVER = "com.mysql.cj.jdbc.Driver";
-	private static String dbSourceUrl = "jdbc:mysql://localhost:3306/votingdatabase";
+	private static String dbSourceUrl = getEnv("DB_URL", "jdbc:mysql://localhost:3306/votingdatabase");
 	static private Connection courseDbConn;
-	static private String userId = "root";
-	static private String dbPassword = "Rohini@341999";
+	static private String userId = getEnv("DB_USER", "root");
+	static private String dbPassword = System.getenv("DB_PASSWORD");
+
+	private static String getEnv(String key, String fallback) {
+		String value = System.getenv(key);
+		return (value == null || value.isEmpty()) ? fallback : value;
+	}
 
 	public static Connection getConnection() throws SQLException {
 		if (courseDbConn == null) {

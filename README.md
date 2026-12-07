@@ -41,7 +41,6 @@ JSP, servlets, and MySQL.
 │   ├── WEB-INF/web.xml
 │   ├── WEB-INF/lib/          # servlet, JSTL, MySQL, JSON jars
 │   └── assets/, images/, styles/
-├── build/                    # compiled classes
 ├── .classpath, .project      # Eclipse metadata
 └── Rohini Koli onlinevotingsystem report - 4826.docx
 ```
@@ -51,18 +50,26 @@ JSP, servlets, and MySQL.
 1. Install **JDK 8+**, **Apache Tomcat 9**, and **MySQL 5.7+**.
 2. Create the database and tables used by the servlet layer (see the report for the
    schema).
-3. Update the JDBC URL, user, and password in the DAO/servlet classes.
+3. Set the database environment variables (defaults point at a local MySQL instance):
+
+   ```bash
+   export DB_URL="jdbc:mysql://localhost:3306/votingdatabase"
+   export DB_USER="root"
+   export DB_PASSWORD="your-password"
+   ```
+
 4. Import the folder into Eclipse as an existing Dynamic Web Project.
 5. Add Tomcat as the target runtime and deploy.
 6. Open `http://localhost:8080/VotingSystem/`.
 
-> The committed `build/` classes and `WEB-INF/lib` jars are from the original Eclipse
-> setup. Regenerate them for your environment.
+> The `WEB-INF/lib` jars are from the original Eclipse setup. Compiled classes are
+> generated locally (`build/` is ignored).
 
 ## Security notes
 
-- The original code contains local database credentials and old MySQL connector jars.
-  Replace them with environment variables and a current driver before running.
+- Database credentials now come from `DB_URL`, `DB_USER`, and `DB_PASSWORD`. An earlier
+  version hardcoded the MySQL root password; **rotate it** if this database is
+  reachable, since git history still contains it.
 - Passwords are stored as plain text in the original schema. Use BCrypt/Argon2 if you
   revive this project.
 - The project predates CSRF protections and modern session hardening.

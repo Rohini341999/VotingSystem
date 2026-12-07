@@ -1,0 +1,4 @@
+# Compiled output
+build/
+bin/
+*.class
